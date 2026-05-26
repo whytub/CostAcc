@@ -1,0 +1,17 @@
+{
+  "name": "cost-accounting-tracker",
+  "version": "1.0.0",
+  "description": "A local tracker for cost accounting class participation, quiz scores, and exam scores.",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "python3 -m http.server 4173",
+    "test": "node --test"
+  },
+  "keywords": [
+    "classroom",
+    "tracker",
+    "cost-accounting"
+  ],
+  "author": "",
+  "license": "MIT"
+}

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cost Accounting Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Cost accounting course</p>
+        <h1>Class Participation & Score Tracker</h1>
+        <p class="hero-copy">
+          Track hand-raise answers for you and two peers, then keep quiz and
+          exam scores in one private local app.
+        </p>
+      </div>
+      <div class="hero-actions" aria-label="Data actions">
+        <button class="secondary" id="exportData" type="button">Export data</button>
+        <label class="secondary file-button" for="importData">
+          Import data
+          <input id="importData" type="file" accept="application/json" />
+        </label>
+        <button class="danger ghost" id="resetData" type="button">Reset</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="card span-2" aria-labelledby="summaryTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Today and beyond</p>
+            <h2 id="summaryTitle">Participation summary</h2>
+          </div>
+          <button id="undoLast" class="secondary" type="button">Undo last hand raise</button>
+        </div>
+        <div id="summaryCards" class="summary-grid"></div>
+      </section>
+
+      <section class="card span-2" aria-labelledby="participantsTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Hand raises</p>
+            <h2 id="participantsTitle">Question tracking</h2>
+          </div>
+          <p class="hint">Use &quot;answered only&quot; if the instructor did not mark it right or wrong.</p>
+        </div>
+        <div id="participantCards" class="participant-grid"></div>
+      </section>
+
+      <section class="card" aria-labelledby="quizTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Scores</p>
+            <h2 id="quizTitle">Quizzes</h2>
+          </div>
+        </div>
+        <form id="quizForm" class="score-form">
+          <label>
+            Quiz name
+            <input name="name" type="text" placeholder="Quiz 1" required />
+          </label>
+          <label>
+            Score
+            <input name="score" type="number" min="0" step="0.01" placeholder="18" required />
+          </label>
+          <label>
+            Possible
+            <input name="possible" type="number" min="0.01" step="0.01" placeholder="20" required />
+          </label>
+          <button type="submit">Add quiz score</button>
+        </form>
+        <div id="quizAverage" class="average"></div>
+        <div id="quizList" class="score-list" aria-live="polite"></div>
+      </section>
+
+      <section class="card" aria-labelledby="examTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Scores</p>
+            <h2 id="examTitle">Exams</h2>
+          </div>
+        </div>
+        <form id="examForm" class="score-form">
+          <label>
+            Exam name
+            <input name="name" type="text" placeholder="Midterm" required />
+          </label>
+          <label>
+            Score
+            <input name="score" type="number" min="0" step="0.01" placeholder="88" required />
+          </label>
+          <label>
+            Possible
+            <input name="possible" type="number" min="0.01" step="0.01" placeholder="100" required />
+          </label>
+          <button type="submit">Add exam score</button>
+        </form>
+        <div id="examAverage" class="average"></div>
+        <div id="examList" class="score-list" aria-live="polite"></div>
+      </section>
+
+      <section class="card span-2" aria-labelledby="logTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Latest activity</p>
+            <h2 id="logTitle">Hand-raise log</h2>
+          </div>
+        </div>
+        <div id="activityLog" class="activity-log"></div>
+      </section>
+    </main>
+
+    <template id="participantTemplate">
+      <article class="participant-card">
+        <div class="name-row">
+          <input class="participant-name" type="text" aria-label="Participant name" />
+          <span class="rate-pill"></span>
+        </div>
+        <div class="metrics">
+          <div>
+            <span class="metric-value answered">0</span>
+            <span class="metric-label">answered</span>
+          </div>
+          <div>
+            <span class="metric-value correct">0</span>
+            <span class="metric-label">correct</span>
+          </div>
+          <div>
+            <span class="metric-value incorrect">0</span>
+            <span class="metric-label">incorrect</span>
+          </div>
+        </div>
+        <div class="button-row">
+          <button class="correct-button" type="button">+ Correct</button>
+          <button class="incorrect-button" type="button">+ Incorrect</button>
+          <button class="answered-button secondary" type="button">+ Answered only</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="src/app.js"></script>
+  </body>
+</html>
